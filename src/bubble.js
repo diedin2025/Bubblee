@@ -8,6 +8,7 @@ const params = new URLSearchParams(window.location.search);
 const id = params.get("id");
 const appWindow = getCurrentWindow();
 const bubble = document.querySelector("#bubble");
+const dragHandle = document.querySelector("#bubble-drag-handle");
 const textarea = document.querySelector("#bubble-text");
 const doneButton = document.querySelector("#done-button");
 const closeButton = document.querySelector("#close-button");
@@ -65,11 +66,8 @@ textarea.addEventListener("input", () => {
   }, 250);
 });
 
-bubble.addEventListener("dblclick", async (event) => {
-  if (event.target.closest("button, textarea")) {
-    return;
-  }
-
+dragHandle.addEventListener("pointerdown", async (event) => {
+  if (event.button !== 0) return;
   await appWindow.startDragging();
   await persistPosition();
 });

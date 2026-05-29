@@ -7,7 +7,18 @@
     <script type="module" src="/src/bubble.js"></script>
   </head>
   <body class="bubble-body">
-    <article id="bubble" class="bubble" data-tauri-drag-region>
+    <article id="bubble" class="bubble">
+      <div
+        id="bubble-drag-handle"
+        class="bubble-drag-handle"
+        data-tauri-drag-region
+        title="Drag"
+        aria-label="Drag bubble"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
       <textarea id="bubble-text" maxlength="220" aria-label="Thought"></textarea>
       <div class="bubble-actions">
         <button id="done-button" type="button" title="Done">✓</button>
