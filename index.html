@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bubblee</title>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body class="panel-body">
+    <main class="panel">
+      <header class="panel-header">
+        <div>
+          <p class="eyebrow">Bubblee</p>
+          <h1>Catch it before it slips.</h1>
+        </div>
+        <span id="thought-count" class="count">0</span>
+      </header>
+
+      <form id="thought-form" class="composer">
+        <textarea
+          id="thought-input"
+          maxlength="220"
+          placeholder="Drop a thought here..."
+          autofocus
+        ></textarea>
+        <div class="composer-row">
+          <select id="thought-color" aria-label="Bubble color">
+            <option value="sun">Sun</option>
+            <option value="mint">Mint</option>
+            <option value="sky">Sky</option>
+            <option value="rose">Rose</option>
+            <option value="ink">Ink</option>
+          </select>
+          <button type="submit">Float It</button>
+        </div>
+      </form>
+
+      <section class="thought-list" aria-label="Saved thoughts">
+        <div id="empty-state" class="empty-state">
+          Nothing floating yet.
+        </div>
+        <div id="thought-list"></div>
+      </section>
+    </main>
+  </body>
+</html>
